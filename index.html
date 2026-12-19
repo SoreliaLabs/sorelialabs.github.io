@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorelia Deck — Software DJ profesional y gratuito para Windows</title>
+  <meta name="description" content="Sorelia Deck es un software DJ gratuito para Windows: hasta 4 decks, sync al compás, 44 efectos, sampler, letras sincronizadas, biblioteca inteligente y controladoras MIDI. Motor de audio propio en C++20.">
+  <meta name="theme-color" content="#07090D">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Sorelia Deck — Software DJ profesional y gratuito">
+  <meta property="og:description" content="Hasta 4 decks, sync al compás, 44 efectos, letras sincronizadas y biblioteca inteligente. Gratis para Windows.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="assets/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- ============ Barra de navegación ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner wrap">
+      <a class="brand" href="#inicio" aria-label="Sorelia Deck, inicio">
+        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        <span class="brand__name">SORELIA <span>DECK</span></span>
+      </a>
+      <nav class="nav__links" id="menu" aria-label="Principal">
+        <a href="#recorrido">Recorrido</a>
+        <a href="#funciones">Funciones</a>
+        <a href="#controladoras">Controladoras</a>
+        <a href="#especificaciones">Especificaciones</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="btn btn--sm btn--primary nav__cta" href="#descarga">Descargar</a>
+      </nav>
+      <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ Portada ============ -->
+    <section class="hero" id="inicio">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="wrap hero__inner">
+        <p class="eyebrow reveal"><span class="dot dot--live"></span> Software DJ para Windows · Gratis</p>
+        <h1 class="hero__title reveal">
+          Mezcla como en la cabina.<br>
+          <span class="grad">Sin pagar un peso.</span>
+        </h1>
+        <p class="hero__lead reveal">
+          Sorelia Deck es un software DJ profesional con motor de audio propio: hasta cuatro decks,
+          sync al compás, 44 efectos, sampler, letras sincronizadas sobre la onda y una biblioteca
+          que sabe qué canción mezcla con cuál.
+        </p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#descarga">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3zm0 13 7.5 1.1v-7H3zm8.4 1.2L21 21v-8.6h-9.6zm0-15.4v7.2H21V3z"/></svg>
+            Descargar para Windows
+          </a>
+          <a class="btn btn--ghost" href="#recorrido">Ver la app por dentro</a>
+        </div>
+        <ul class="hero__meta reveal" aria-label="Lo esencial">
+          <li>Windows 10 y 11</li>
+          <li>Sin suscripción</li>
+          <li>Sin marcas de agua</li>
+          <li>En español</li>
+        </ul>
+      </div>
+
+      <div class="wrap">
+        <figure class="hero__shot reveal">
+          <div class="window">
+            <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span>Sorelia Deck — modo Club</span></div>
+            <button class="zoomable" data-full="assets/img/club-2400.webp" data-caption="Modo Club: dos decks, mezclador con medidor LUFS, efectos, ondas con letra y partes de la canción, y la biblioteca.">
+              <img src="assets/img/club-1600.webp"
+                   srcset="assets/img/club-960.webp 960w, assets/img/club-1600.webp 1600w, assets/img/club-2400.webp 2400w"
+                   sizes="(min-width: 1240px) 1180px, 94vw"
+                   width="1600" height="900" alt="Pantalla principal de Sorelia Deck en modo Club con dos decks cargados, el mezclador al centro, la fila de efectos y la biblioteca" fetchpriority="high">
+            </button>
+          </div>
+          <figcaption class="sr-only">Captura real de Sorelia Deck en modo Club.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Cifras ============ -->
+    <section class="stats" aria-label="Sorelia Deck en cifras">
+      <div class="wrap stats__grid">
+        <div class="stat reveal"><b data-count="4">4</b><span>decks con mezclador de 4 canales</span></div>
+        <div class="stat reveal"><b data-count="44">44</b><span>efectos propios en 7 familias</span></div>
+        <div class="stat reveal"><b data-count="16">16</b><span>ranuras de sampler al compás</span></div>
+        <div class="stat reveal"><b data-count="7">7</b><span>controladoras con mapeo de fábrica</span></div>
+        <div class="stat reveal"><b>$0</b><span>para siempre, también en eventos pagados</span></div>
+      </div>
+    </section>
+
+    <!-- ============ Recorrido ============ -->
+    <section class="section" id="recorrido">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Recorrido</p>
+          <h2>Una pantalla para cada momento del set</h2>
+          <p class="section__lead">Cambia de vista con un clic. Todo lo que ves aquí son capturas de la app; la música y las portadas son de demostración.</p>
+        </header>
+
+        <div class="tour reveal">
+          <div class="tour__tabs" role="tablist" aria-label="Vistas de Sorelia Deck">
+            <button role="tab" id="t-club" aria-controls="p-tour" aria-selected="true" data-shot="club" data-title="Modo Club" data-text="La vista para mezclar: decks completos con plato, mezclador al centro, efectos debajo y la biblioteca siempre a la mano.">Club</button>
+            <button role="tab" id="t-cuatro" aria-controls="p-tour" aria-selected="false" tabindex="-1" data-shot="cuatro" data-title="Cuatro decks" data-text="Un clic en 4 DECKS y la pantalla se reorganiza: cuatro ondas apiladas, decks compactos y mezclador de cuatro canales.">4 decks</button>
+            <button role="tab" id="t-scratch" aria-controls="p-tour" aria-selected="false" tabindex="-1" data-shot="scratch" data-title="Pestaña SCRATCH" data-text="Ondas verticales que bajan hacia la aguja, como en un tornamesa, con la canción completa a los lados.">Scratch</button>
+            <button role="tab" id="t-scratch4" aria-controls="p-tour" aria-selected="false" tabindex="-1" data-shot="scratch4" data-title="SCRATCH con 4 decks" data-text="Las cuatro ondas verticales juntas al centro, cada una con su color de deck.">Scratch ×4</button>
+            <button role="tab" id="t-biblioteca" aria-controls="p-tour" aria-selected="false" tabindex="-1" data-shot="biblioteca" data-title="Modo Biblioteca" data-text="Para preparar el set: carrusel de portadas, decks compactos y la lista completa a la vista.">Biblioteca</button>
+            <button role="tab" id="t-listas" aria-controls="p-tour" aria-selected="false" tabindex="-1" data-shot="listas" data-title="Listas y carpetas" data-text="Favoritas, listas, carpetas de listas, listas inteligentes por reglas e historial por sesión.">Listas</button>
+            <button role="tab" id="t-laptop" aria-controls="p-tour" aria-selected="false" tabindex="-1" data-shot="laptop" data-title="En una laptop" data-text="El diseño se acomoda a pantallas de laptop sin esconder lo importante.">Laptop</button>
+          </div>
+          <div class="tour__panel" id="p-tour" role="tabpanel" aria-labelledby="t-club">
+            <div class="window window--flat">
+              <button class="zoomable" id="tourZoom" data-full="assets/img/club-2400.webp" data-caption="Modo Club">
+                <img id="tourImg" src="assets/img/club-1600.webp"
+                     srcset="assets/img/club-960.webp 960w, assets/img/club-1600.webp 1600w, assets/img/club-2400.webp 2400w"
+                     sizes="(min-width: 1240px) 1180px, 94vw" width="1600" height="900" alt="Modo Club" loading="lazy">
+              </button>
+            </div>
+            <div class="tour__caption" aria-live="polite">
+              <h3 id="tourTitle">Modo Club</h3>
+              <p id="tourText">La vista para mezclar: decks completos con plato, mezclador al centro, efectos debajo y la biblioteca siempre a la mano.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Funciones destacadas ============ -->
+    <section class="section section--alt" id="funciones">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Funciones</p>
+          <h2>Todo lo que un DJ necesita, bien hecho</h2>
+          <p class="section__lead">Construido desde cero para sonar bien, responder al instante y no fallar en vivo.</p>
+        </header>
+
+        <!-- Deck -->
+        <article class="feature reveal">
+          <div class="feature__text">
+            <p class="tag tag--a">Decks</p>
+            <h3>Control total de cada pista</h3>
+            <p>Plato interactivo con la portada girando, tempo con rangos de ±8, ±16 y ±50 %, keylock de alta calidad y cambio de tono por semitonos.</p>
+            <ul class="checks">
+              <li><b>SYNC al compás</b> con deck líder y cuantizado</li>
+              <li><b>8 hot cues</b> con color y tiempo</li>
+              <li><b>Loops</b> de ½ a 32 tiempos, loop roll y modo SLIP</li>
+              <li>Todo se recuerda por pista: rejilla, CUE, hot cues y loops</li>
+            </ul>
+          </div>
+          <figure class="feature__media">
+            <button class="zoomable shot" data-full="assets/img/det-deck-1540.webp" data-caption="Deck A: tonalidad, BPM, vista general con partes, plato, loops y hot cues.">
+              <img src="assets/img/det-deck-1540.webp" srcset="assets/img/det-deck-800.webp 800w, assets/img/det-deck-1540.webp 1540w" sizes="(min-width: 960px) 620px, 94vw" width="1542" height="964" alt="Detalle de un deck con plato, loops y hot cues" loading="lazy">
+            </button>
+          </figure>
+        </article>
+
+        <!-- Ondas, letra y partes -->
+        <article class="feature feature--wide reveal">
+          <div class="feature__text">
+            <p class="tag tag--mid">Ondas</p>
+            <h3>Ve la música: letra, partes y rejilla sobre la onda</h3>
+            <p>Graves, medios y agudos en color, compases marcados y loops a la vista. Con <b>LETRA</b>, cada palabra aparece en el momento en que se canta; con <b>PARTES</b>, intro, verso, coro y puente quedan señalados para que sepas exactamente dónde entrar.</p>
+          </div>
+          <figure class="feature__media feature__media--full">
+            <button class="zoomable shot" data-full="assets/img/det-ondas-2400.webp" data-caption="Ondas grandes con la letra sincronizada y un loop activo en el deck B.">
+              <img src="assets/img/det-ondas-2400.webp" srcset="assets/img/det-ondas-1200.webp 1200w, assets/img/det-ondas-2400.webp 2400w" sizes="(min-width: 1240px) 1180px, 94vw" width="3800" height="332" alt="Ondas de dos decks con palabras de la letra sobre la onda y un loop activo" loading="lazy">
+            </button>
+          </figure>
+          <div class="feature__pair">
+            <figure>
+              <button class="zoomable shot" data-full="assets/img/det-partes-1380.webp" data-caption="Clic derecho sobre una parte para corregirla, dividirla o quitarla.">
+                <img src="assets/img/det-partes-1380.webp" srcset="assets/img/det-partes-700.webp 700w, assets/img/det-partes-1380.webp 1380w" sizes="(min-width: 960px) 580px, 94vw" width="1380" height="880" alt="Menú de partes de la canción sobre la vista general" loading="lazy">
+              </button>
+              <figcaption>Partes de la canción detectadas solas y corregibles a mano.</figcaption>
+            </figure>
+            <ul class="mini-list">
+              <li><span class="chip" style="--c:#2DB8A8">INTRO</span><span class="chip" style="--c:#4F8FF0">VERSO</span><span class="chip" style="--c:#FF8A3D">CORO</span><span class="chip" style="--c:#B08CFF">PUENTE</span><span class="chip" style="--c:#8C97AA">FINAL</span></li>
+              <li><b>Letras sincronizadas</b> descargadas al momento, con búsqueda flexible.</li>
+              <li><b>Sincroniza a mano</b> cualquier letra o abre tus archivos <code>.lrc</code>.</li>
+              <li><b>Filtro CON LETRA</b> para ver solo las canciones que tienen letra.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Mezclador y master -->
+        <article class="feature feature--reverse reveal">
+          <div class="feature__text">
+            <p class="tag tag--b">Mezclador y master</p>
+            <h3>Sonido limpio y fuerte, sin pasarte</h3>
+            <p>Ecualizador de 3 bandas con corte total, filtro, TRIM y tres curvas de crossfader. En el master, un limitador con anticipación y detección de pico real impide que el sonido se rompa.</p>
+            <ul class="checks">
+              <li><b>Medidor LUFS</b> (BS.1770 / EBU R 128) junto al master</li>
+              <li><b>Audífonos</b> por la misma tarjeta, otra tarjeta o cable en Y</li>
+              <li><b>Volumen parejo</b>: todas las pistas suenan igual de fuertes</li>
+              <li><b>Grabación</b> del set en WAV con un clic</li>
+            </ul>
+          </div>
+          <figure class="feature__media feature__media--narrow">
+            <button class="zoomable shot" data-full="assets/img/det-mezclador-684.webp" data-caption="Mezclador: TRIM, EQ de 3 bandas, FILTER, CUE, crossfader y master con LUFS.">
+              <img src="assets/img/det-mezclador-684.webp" srcset="assets/img/det-mezclador-480.webp 480w, assets/img/det-mezclador-684.webp 684w" sizes="(min-width: 960px) 340px, 70vw" width="684" height="964" alt="Detalle del mezclador con perillas, faders, medidores y el medidor LUFS del master" loading="lazy">
+            </button>
+          </figure>
+        </article>
+
+        <!-- Efectos y sampler -->
+        <article class="feature feature--wide reveal">
+          <div class="feature__text">
+            <p class="tag tag--fx">Efectos y sampler</p>
+            <h3>44 efectos y un sampler que entra a tiempo</h3>
+            <p>Cuatro unidades de efectos con modo GRUPO o ÚNICO, asignables a cualquier deck, al master o al micrófono. Ecos, reverbs, modulación, filtros, ritmo, color y transición, todo al BPM de la pista.</p>
+          </div>
+          <figure class="feature__media feature__media--full">
+            <button class="zoomable shot" data-full="assets/img/det-efectos-2400.webp" data-caption="Fila de efectos: dos unidades en modo GRUPO con tres efectos cada una.">
+              <img src="assets/img/det-efectos-2400.webp" srcset="assets/img/det-efectos-1200.webp 1200w, assets/img/det-efectos-2400.webp 2400w" sizes="(min-width: 1240px) 1180px, 94vw" width="3800" height="142" alt="Fila de efectos con Eco, Reverb, Flanger y Filtro con oscilador" loading="lazy">
+            </button>
+          </figure>
+          <div class="feature__pair">
+            <figure>
+              <button class="zoomable shot" data-full="assets/img/det-sampler-900.webp" data-caption="Sampler con 8 sonidos de fábrica creados por Sorelia; «Sirena» sonando en loop.">
+                <img src="assets/img/det-sampler-900.webp" srcset="assets/img/det-sampler-600.webp 600w, assets/img/det-sampler-900.webp 900w" sizes="(min-width: 960px) 560px, 94vw" width="901" height="424" alt="Pads del sampler con Bocina, Sirena, Láser, Impacto, Subida, Bombo, Palmada y Platillo" loading="lazy">
+              </button>
+              <figcaption>Sampler de 16 ranuras: una vez, mientras se mantiene o en loop, siempre al compás.</figcaption>
+            </figure>
+            <div class="fx-families">
+              <p class="fx-families__title">7 familias de efectos</p>
+              <ul class="mini-list">
+                <li><span class="chip" style="--c:#22D3EE">ECOS</span><span class="chip" style="--c:#A78BFA">REVERBS</span><span class="chip" style="--c:#FF6FAE">MODULACIÓN</span><span class="chip" style="--c:#FACC15">FILTROS</span><span class="chip" style="--c:#34D399">RITMO</span><span class="chip" style="--c:#FB923C">COLOR</span><span class="chip" style="--c:#4DA3FF">TRANSICIÓN</span></li>
+                <li><b>Modo GRUPO:</b> tres efectos encadenados con una perilla cada uno.</li>
+                <li><b>Modo ÚNICO:</b> un efecto con todos sus parámetros y botones.</li>
+                <li><b>En pantallas bajas</b>, los efectos viven en los pads de cada deck.</li>
+                <li><b>Micrófono con ducking:</b> la música baja sola mientras hablas.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Biblioteca -->
+        <article class="feature feature--wide reveal">
+          <div class="feature__text">
+            <p class="tag tag--ok">Biblioteca</p>
+            <h3>Encuentra la siguiente canción en segundos</h3>
+            <p>Sorelia analiza BPM, rejilla y tonalidad en segundo plano. <b>COMPATIBLES</b> te muestra solo lo que mezcla bien con lo que está sonando, por tempo y por tonalidad armónica (Camelot). Busca sin importar acentos, organiza tus eventos en listas y carpetas, y deja que las listas inteligentes se llenen solas.</p>
+          </div>
+          <div class="feature__pair">
+            <figure>
+              <button class="zoomable shot" data-full="assets/img/listas-2400.webp" data-caption="Modo Biblioteca con el panel de listas: favoritas, carpetas de listas, listas inteligentes, historial y carpetas vigiladas.">
+                <img src="assets/img/listas-1600.webp" srcset="assets/img/listas-960.webp 960w, assets/img/listas-1600.webp 1600w, assets/img/listas-2400.webp 2400w" sizes="(min-width: 960px) 580px, 94vw" width="1600" height="900" alt="Modo Biblioteca con el panel de listas abierto y una lista de evento seleccionada" loading="lazy">
+              </button>
+              <figcaption>Listas, carpetas de listas, listas inteligentes e historial por sesión.</figcaption>
+            </figure>
+            <figure>
+              <button class="zoomable shot" data-full="assets/img/compatibles-2400.webp" data-caption="COMPATIBLES encendido: solo las pistas que mezclan bien con el deck A (124 BPM, 6A).">
+                <img src="assets/img/compatibles-1600.webp" srcset="assets/img/compatibles-960.webp 960w, assets/img/compatibles-1600.webp 1600w, assets/img/compatibles-2400.webp 2400w" sizes="(min-width: 960px) 580px, 94vw" width="1600" height="900" alt="Biblioteca con COMPATIBLES encendido mostrando las pistas que mezclan con el deck A" loading="lazy">
+              </button>
+              <figcaption>COMPATIBLES: por tempo (incluye doble y mitad) y por tonalidad armónica.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- Scratch -->
+        <article class="feature feature--reverse reveal">
+          <div class="feature__text">
+            <p class="tag tag--a">Scratch</p>
+            <h3>Ondas verticales para scratch y juggling</h3>
+            <p>Cambia el mezclador a la pestaña <b>SCRATCH</b> y las ondas bajan hacia la aguja como en un tornamesa. A los lados, la canción completa: lo ya tocado se oscurece y un toque te lleva a cualquier punto.</p>
+            <ul class="checks">
+              <li>Zoom con la rueda del ratón</li>
+              <li>Arrastra la onda para buscar</li>
+              <li>Volumen, medidores, CUE y crossfader a la mano</li>
+            </ul>
+          </div>
+          <figure class="feature__media feature__media--narrow">
+            <button class="zoomable shot" data-full="assets/img/scratch-2400.webp" data-caption="Pestaña SCRATCH: ondas verticales de los decks A y B.">
+              <img src="assets/img/det-scratch-684.webp" srcset="assets/img/det-scratch-480.webp 480w, assets/img/det-scratch-684.webp 684w" sizes="(min-width: 960px) 340px, 70vw" width="684" height="964" alt="Ondas verticales de dos decks en la pestaña SCRATCH" loading="lazy">
+            </button>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ Más funciones (bento) ============ -->
+    <section class="section">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Y además</p>
+          <h2>Los detalles que se notan en vivo</h2>
+        </header>
+        <div class="bento">
+          <article class="card card--span2 reveal">
+            <div class="card__media"><img src="assets/img/ven-dispositivos-760.webp" width="760" height="680" alt="Ventana de dispositivos de audio, audífonos y controladoras MIDI" loading="lazy"></div>
+            <div class="card__body">
+              <h3>Audio sin cortes</h3>
+              <p>Salida WASAPI compartida o exclusiva, audífonos por otra tarjeta con corrección de reloj y cambio de salida sin descargar los decks.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__media"><img src="assets/img/ven-midi-600.webp" width="600" height="392" alt="Ventana de MIDI Learn" loading="lazy"></div>
+            <div class="card__body">
+              <h3>MIDI Learn</h3>
+              <p>Mueve un control y Sorelia lo aprende: botones, faders de 14 bits, perillas sin fin y platos.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__media"><img src="assets/img/ven-mic-400.webp" width="400" height="295" alt="Panel del micrófono con ducking" loading="lazy"></div>
+            <div class="card__body">
+              <h3>Micrófono con ducking</h3>
+              <p>Habla y la música baja sola; deja de hablar y regresa suave.</p>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card__media"><img src="assets/img/ven-teclas-600.webp" width="600" height="537" alt="Ventana para cambiar las teclas de los decks" loading="lazy"></div>
+            <div class="card__body">
+              <h3>Toca con el teclado</h3>
+              <p>Atajos para CUE, play, SYNC, loops y hot cues, configurables a tu gusto.</p>
+            </div>
+          </article>
+          <article class="card card--icon reveal">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"/></svg></div>
+            <h3>Análisis automático</h3>
+            <p>BPM, rejilla fija o variable, tonalidad Camelot y partes de la canción, sin interrumpir la mezcla.</p>
+          </article>
+          <article class="card card--icon reveal">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/></svg></div>
+            <h3>Sólido en vivo</h3>
+            <p>Probado con miles de archivos dañados a propósito: un archivo roto da un aviso, nunca tumba la mezcla.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Controladoras ============ -->
+    <section class="section section--alt" id="controladoras">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Controladoras</p>
+          <h2>Conecta y toca</h2>
+          <p class="section__lead">Mapeos de fábrica escritos a partir de la documentación MIDI oficial de cada fabricante, con luces y medidores en la controladora.</p>
+        </header>
+        <ul class="ctrl-grid">
+          <li class="ctrl reveal"><span class="ctrl__brand">Pioneer DJ</span><b>DDJ-FLX4</b></li>
+          <li class="ctrl reveal"><span class="ctrl__brand">Pioneer DJ</span><b>DDJ-400</b></li>
+          <li class="ctrl reveal"><span class="ctrl__brand">Pioneer DJ</span><b>DDJ-WeGO3</b></li>
+          <li class="ctrl reveal"><span class="ctrl__brand">Pioneer DJ</span><b>DDJ-SB3</b></li>
+          <li class="ctrl reveal"><span class="ctrl__brand">Pioneer DJ</span><b>DDJ-REV1</b></li>
+          <li class="ctrl reveal"><span class="ctrl__brand">Hercules</span><b>DJControl Inpulse 300</b></li>
+          <li class="ctrl reveal"><span class="ctrl__brand">Hercules</span><b>DJControl Inpulse 500</b></li>
+          <li class="ctrl ctrl--learn reveal"><span class="ctrl__brand">Cualquier controladora MIDI</span><b>con MIDI Learn</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Especificaciones ============ -->
+    <section class="section" id="especificaciones">
+      <div class="wrap specs">
+        <header class="section__head section__head--left reveal">
+          <p class="eyebrow">Especificaciones</p>
+          <h2>Ingeniería de audio de verdad</h2>
+          <p class="section__lead">Un motor escrito desde cero en C++20, con un hilo de audio sin bloqueos y menos del 1 % de CPU en uso normal.</p>
+        </header>
+        <dl class="spec-list reveal">
+          <div><dt>Formatos</dt><dd>MP3, FLAC, WAV, M4A (AAC y ALAC)</dd></div>
+          <div><dt>Etiquetas</dt><dd>ID3v1 y v2, FLAC, WAV, M4A; portadas incrustadas o de carpeta</dd></div>
+          <div><dt>Salida de audio</dt><dd>WASAPI compartido o exclusivo · periodo típico de 10 ms</dd></div>
+          <div><dt>Decks</dt><dd>2 o 4, con mezclador de 2 o 4 canales</dd></div>
+          <div><dt>Efectos</dt><dd>4 unidades · 44 efectos · modos GRUPO y ÚNICO</dd></div>
+          <div><dt>Sampler</dt><dd>16 ranuras · sonidos de hasta 60 s</dd></div>
+          <div><dt>Master</dt><dd>Limitador con anticipación de 2 ms y pico real · medidor BS.1770-4</dd></div>
+          <div><dt>Biblioteca</dt><dd>Local, búsqueda instantánea, análisis en segundo plano</dd></div>
+          <div><dt>Sistema</dt><dd>Windows 10 u 11 de 64 bits</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ Preguntas ============ -->
+    <section class="section section--alt" id="preguntas">
+      <div class="wrap faq">
+        <header class="section__head reveal">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2>Lo que más nos preguntan</h2>
+        </header>
+        <div class="faq__list reveal">
+          <details>
+            <summary>¿De verdad es gratis?</summary>
+            <p>Sí. Puedes usar Sorelia Deck en casa y en tus presentaciones, incluidas las que te pagan, sin suscripción, sin marcas de agua y sin funciones bloqueadas.</p>
+          </details>
+          <details>
+            <summary>¿Necesito una controladora?</summary>
+            <p>No. Puedes mezclar con el ratón y el teclado: el plato responde al ratón y hay atajos para CUE, play, SYNC, loops y hot cues. Si tienes controladora, Sorelia la reconoce o la aprendes con MIDI Learn.</p>
+          </details>
+          <details>
+            <summary>¿Funciona en Mac o Linux?</summary>
+            <p>Por ahora Sorelia Deck es solo para Windows 10 y 11 de 64 bits.</p>
+          </details>
+          <details>
+            <summary>¿Mi música se sube a algún lado?</summary>
+            <p>No. Tu biblioteca y sus análisis se guardan en tu computadora. Lo único que se consulta en internet son las letras, y solo con el título y el artista de la canción.</p>
+          </details>
+          <details>
+            <summary>Ya uso otro programa DJ, ¿hay algo que deba saber?</summary>
+            <p>Cierra el otro programa antes de conectar tu controladora: Windows deja usar cada puerto MIDI a un solo programa a la vez.</p>
+          </details>
+          <details>
+            <summary>¿Tiene separación de voces (stems)?</summary>
+            <p>Todavía no. Está planeada para una versión futura.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Descarga ============ -->
+    <section class="cta" id="descarga">
+      <div class="cta__glow" aria-hidden="true"></div>
+      <div class="wrap cta__inner reveal">
+        <img src="assets/img/logo.svg" alt="" width="64" height="64">
+        <h2>Tu próximo set empieza aquí</h2>
+        <p>Sorelia Deck está en su etapa final de pruebas. Muy pronto podrás descargarlo gratis para Windows.</p>
+        <div class="cta__actions">
+          <span class="btn btn--primary btn--disabled" aria-disabled="true">Descarga próximamente</span>
+          <a class="btn btn--ghost" href="#recorrido">Ver el recorrido otra vez</a>
+        </div>
+        <p class="cta__req">Requiere Windows 10 u 11 de 64 bits.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Pie ============ -->
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <a class="brand" href="#inicio"><img src="assets/img/logo.svg" alt="" width="26" height="26"><span class="brand__name">SORELIA <span>DECK</span></span></a>
+        <p>Creado por Kevin Gonzalez Maas y Kerin Gonzalez Maas.</p>
+      </div>
+      <p class="footer__legal">
+        © <span id="year">2026</span> Kevin Gonzalez Maas y Kerin Gonzalez Maas. Todos los derechos reservados.
+        Software propietario de uso gratuito. Pioneer DJ, Hercules y los nombres de sus productos son marcas de sus
+        respectivos dueños; se mencionan solo para indicar compatibilidad. Las letras las provee el servicio LRCLIB.
+        Fuente Inter bajo la licencia SIL Open Font License.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Visor de capturas -->
+  <dialog class="lightbox" id="lightbox" aria-label="Captura ampliada">
+    <form method="dialog"><button class="lightbox__close" aria-label="Cerrar">×</button></form>
+    <img id="lightboxImg" alt="">
+    <p id="lightboxCaption"></p>
+  </dialog>
+</body>
+</html>

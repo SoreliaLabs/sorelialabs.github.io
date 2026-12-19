@@ -80,7 +80,7 @@
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   // Escalonar los hermanos que aparecen juntos (tarjetas, cifras, laboratorio).
-  $$('.bento, .numbers__grid, .labs').forEach((g) => $$('[data-anim]', g).forEach((el, i) => el.style.setProperty('--d', `${(i % 4) * 0.08}s`)));
+  $$('.bento, .numbers__grid, .labs, .steps').forEach((g) => $$('[data-anim]', g).forEach((el, i) => el.style.setProperty('--d', `${(i % 4) * 0.08}s`)));
   $$('.hero [data-anim]').forEach((el, i) => el.style.setProperty('--d', `${0.25 + i * 0.1}s`));
   $$('[data-anim]').forEach((el) => {
     if (el.closest('.hero')) {
@@ -459,6 +459,36 @@
       });
     }
     pick(6, 'A');
+  }
+
+  // ---------- Aro de 7 días: un segmento por día que se enciende en orden ----------
+  const ring = $('#daysRing');
+  if (ring) {
+    const NS = 'http://www.w3.org/2000/svg';
+    ring.innerHTML = '<defs><linearGradient id="daysGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#ffd08a"/><stop offset="1" stop-color="#ffa63d"/></linearGradient></defs>';
+    const R = 108, gap = 0.16, segs = [];
+    const track = document.createElementNS(NS, 'circle');
+    track.setAttribute('r', R); track.setAttribute('class', 'track');
+    ring.appendChild(track);
+    for (let d = 0; d < 7; d++) {
+      const a0 = (d / 7) * Math.PI * 2 + gap / 2, a1 = ((d + 1) / 7) * Math.PI * 2 - gap / 2;
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', `M${(R * Math.cos(a0)).toFixed(2)} ${(R * Math.sin(a0)).toFixed(2)} A${R} ${R} 0 0 1 ${(R * Math.cos(a1)).toFixed(2)} ${(R * Math.sin(a1)).toFixed(2)}`);
+      p.setAttribute('class', 'seg');
+      p.style.transitionDelay = `${0.15 + d * 0.16}s`;
+      ring.appendChild(p);
+      segs.push(p);
+      const am = (a0 + a1) / 2, t = document.createElementNS(NS, 'text');
+      t.setAttribute('class', 'tick');
+      t.setAttribute('x', ((R + 22) * Math.cos(am)).toFixed(1));
+      t.setAttribute('y', ((R + 22) * Math.sin(am)).toFixed(1));
+      t.setAttribute('transform', `rotate(90 ${((R + 22) * Math.cos(am)).toFixed(1)} ${((R + 22) * Math.sin(am)).toFixed(1)})`);
+      t.textContent = `D${d + 1}`;
+      ring.appendChild(t);
+    }
+    const light = () => segs.forEach((p) => p.classList.add('on'));
+    if (reduced) light();
+    else new IntersectionObserver(([en], o) => { if (en.isIntersecting) { light(); o.disconnect(); } }, { threshold: 0.4 }).observe(ring);
   }
 
   // ---------- Varios ----------

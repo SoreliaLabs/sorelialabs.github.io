@@ -454,7 +454,13 @@ kbd { display: inline-block; min-width: 1.7em; padding: .1em .45em; border: 1px 
 .days__ring { width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
 .days__ring .track { fill: none; stroke: rgba(255,255,255,.06); stroke-width: 16; stroke-linecap: round; }
 .days__ring .seg { fill: none; stroke: var(--sc); stroke-width: 16; stroke-linecap: round; opacity: .12; transition: opacity .6s var(--ease), filter .6s var(--ease); }
-.days__ring .seg.on { opacity: 1; filter: drop-shadow(0 0 7px color-mix(in srgb, var(--sc) 60%, transparent)); }
+.days__ring .seg.on { opacity: 1; filter: drop-shadow(0 0 7px var(--sg)); }
+/* Brillo que recorre los días en orden, como el tiempo avanzando. */
+.days__ring .seg.on.pulse { animation: day-pulse 1.1s var(--ease) var(--pd, 0s) both; }
+@keyframes day-pulse {
+  0%, 100% { stroke-width: 16; filter: drop-shadow(0 0 7px var(--sg)) brightness(1); }
+  30% { stroke-width: 21; filter: drop-shadow(0 0 18px var(--sc)) brightness(1.3); }
+}
 .days__ring .tick { font: 700 9px "Inter", sans-serif; fill: var(--faint); text-anchor: middle; dominant-baseline: central; }
 .days__center { position: absolute; inset: 22%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle at 30% 25%, #16222c, #080c11); border: 1px solid var(--line-2); box-shadow: 0 30px 80px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06); }
 .days__center b { font-size: clamp(4.5rem, 12vw, 7rem); line-height: .9; letter-spacing: -.06em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }

@@ -470,7 +470,7 @@
     const STOPS = [[34, 211, 238], [46, 229, 157], [255, 208, 138], [255, 166, 61]];
     const dayColor = (k) => {
       const x = k * (STOPS.length - 1), i = Math.min(Math.floor(x), STOPS.length - 2), f = x - i;
-      return `rgb(${STOPS[i].map((c, n) => Math.round(c + (STOPS[i + 1][n] - c) * f)).join(',')})`;
+      return STOPS[i].map((c, n) => Math.round(c + (STOPS[i + 1][n] - c) * f)).join(',');
     };
     const R = 108, gap = 0.16, segs = [];
     const track = document.createElementNS(NS, 'circle');
@@ -482,7 +482,10 @@
       p.setAttribute('d', `M${(R * Math.cos(a0)).toFixed(2)} ${(R * Math.sin(a0)).toFixed(2)} A${R} ${R} 0 0 1 ${(R * Math.cos(a1)).toFixed(2)} ${(R * Math.sin(a1)).toFixed(2)}`);
       p.setAttribute('class', 'seg');
       p.style.transitionDelay = `${0.15 + d * 0.16}s`;
-      p.style.setProperty('--sc', dayColor(d / 6));
+      const rgb = dayColor(d / 6);
+      p.style.setProperty('--sc', `rgb(${rgb})`);
+      p.style.setProperty('--sg', `rgba(${rgb},0.6)`);
+      p.style.setProperty('--pd', `${d * 0.14}s`);
       ring.appendChild(p);
       segs.push(p);
       const am = (a0 + a1) / 2, t = document.createElementNS(NS, 'text');
@@ -494,8 +497,22 @@
       ring.appendChild(t);
     }
     const light = () => segs.forEach((p) => p.classList.add('on'));
+    // Cada 5.5 s una luz recorre D1 → D7; solo mientras el aro se ve.
+    let timer = 0, lit = false;
+    const pulse = () => {
+      segs.forEach((p) => p.classList.remove('pulse'));
+      void ring.getBoundingClientRect();
+      segs.forEach((p) => p.classList.add('pulse'));
+    };
     if (reduced) light();
-    else new IntersectionObserver(([en], o) => { if (en.isIntersecting) { light(); o.disconnect(); } }, { threshold: 0.4 }).observe(ring);
+    else {
+      new IntersectionObserver(([en]) => {
+        if (en.isIntersecting) {
+          if (!lit) { lit = true; light(); }
+          if (!timer) timer = setInterval(pulse, 5500);
+        } else { clearInterval(timer); timer = 0; }
+      }, { threshold: 0.4 }).observe(ring);
+    }
   }
 
   // ---------- Varios ----------

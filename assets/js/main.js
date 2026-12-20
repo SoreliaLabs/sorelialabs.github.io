@@ -497,8 +497,9 @@
       ring.appendChild(t);
     }
     const light = () => segs.forEach((p) => p.classList.add('on'));
-    // Cada 5.5 s una luz recorre D1 → D7; solo mientras el aro se ve.
-    let timer = 0, lit = false;
+    // Una luz recorre D1 → D7: la primera justo después de encender los días (o al volver a la
+    // sección), luego cada 4.5 s; solo mientras el aro se ve.
+    let timer = 0, first = 0, lit = false;
     const pulse = () => {
       segs.forEach((p) => p.classList.remove('pulse'));
       void ring.getBoundingClientRect();
@@ -508,9 +509,11 @@
     else {
       new IntersectionObserver(([en]) => {
         if (en.isIntersecting) {
+          if (timer || first) return;
+          const wait = lit ? 250 : 1700;
           if (!lit) { lit = true; light(); }
-          if (!timer) timer = setInterval(pulse, 5500);
-        } else { clearInterval(timer); timer = 0; }
+          first = setTimeout(() => { first = 0; pulse(); timer = setInterval(pulse, 4500); }, wait);
+        } else { clearTimeout(first); clearInterval(timer); first = 0; timer = 0; }
       }, { threshold: 0.4 }).observe(ring);
     }
   }

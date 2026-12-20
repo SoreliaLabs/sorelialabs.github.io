@@ -465,7 +465,13 @@
   const ring = $('#daysRing');
   if (ring) {
     const NS = 'http://www.w3.org/2000/svg';
-    ring.innerHTML = '<defs><linearGradient id="daysGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#ffd08a"/><stop offset="1" stop-color="#ffa63d"/></linearGradient></defs>';
+    ring.innerHTML = '';
+    // Un color sólido por día: de cian (día 1) a ámbar (día 7), pasando por el verde y el dorado de la app.
+    const STOPS = [[34, 211, 238], [46, 229, 157], [255, 208, 138], [255, 166, 61]];
+    const dayColor = (k) => {
+      const x = k * (STOPS.length - 1), i = Math.min(Math.floor(x), STOPS.length - 2), f = x - i;
+      return `rgb(${STOPS[i].map((c, n) => Math.round(c + (STOPS[i + 1][n] - c) * f)).join(',')})`;
+    };
     const R = 108, gap = 0.16, segs = [];
     const track = document.createElementNS(NS, 'circle');
     track.setAttribute('r', R); track.setAttribute('class', 'track');
@@ -476,6 +482,7 @@
       p.setAttribute('d', `M${(R * Math.cos(a0)).toFixed(2)} ${(R * Math.sin(a0)).toFixed(2)} A${R} ${R} 0 0 1 ${(R * Math.cos(a1)).toFixed(2)} ${(R * Math.sin(a1)).toFixed(2)}`);
       p.setAttribute('class', 'seg');
       p.style.transitionDelay = `${0.15 + d * 0.16}s`;
+      p.style.setProperty('--sc', dayColor(d / 6));
       ring.appendChild(p);
       segs.push(p);
       const am = (a0 + a1) / 2, t = document.createElementNS(NS, 'text');
